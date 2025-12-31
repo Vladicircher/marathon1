@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Новогодний марафон шагов — 9 дней</title>
+  <style>
+    :root{
+      --bg0:#060913;
+      --bg1:#0b1020;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.10);
+      --text:#eef2ff;
+      --muted: rgba(238,242,255,.74);
+      --line: rgba(255,255,255,.14);
+      --accent:#8b5cf6;
+      --good:#22c55e;
+      --warn:#f59e0b;
+      --bad:#ef4444;
+      --shadow: 0 20px 55px rgba(0,0,0,.38);
+      --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      min-height:100vh;
+      overflow-x:hidden;
+
+      /* "Новый год": мягкое небо + сияние */
+      background:
+        radial-gradient(900px 700px at 15% 15%, rgba(139,92,246,.22), transparent 60%),
+        radial-gradient(1000px 700px at 90% 20%, rgba(34,197,94,.18), transparent 58%),
+        radial-gradient(900px 700px at 60% 95%, rgba(245,158,11,.15), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1) 55%, var(--bg0));
+    }
+
+    /* Новогодний декор: елочные ветки + шарики/огоньки (SVG-слой) */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.95;
+      background:
+        url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900'>\
+  <defs>\
+    <linearGradient id='g1' x1='0' y1='0' x2='0' y2='1'>\
+      <stop offset='0' stop-color='%23000' stop-opacity='0'/>\
+      <stop offset='1' stop-color='%23000' stop-opacity='.35'/>\
+    </linearGradient>\
+    <filter id='glow'>\
+      <feGaussianBlur stdDeviation='2.5' result='b'/>\
+      <feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge>\
+    </filter>\
+  </defs>\
+  <!-- верхняя ветка -->\
+  <g opacity='.95'>\
+    <path d='M0 140 C220 60, 360 220, 560 140 C760 60, 920 220, 1120 140 C1320 60, 1460 220, 1600 140 L1600 0 L0 0 Z' fill='%230b1f1a'/>\
+    <path d='M0 170 C240 90, 380 250, 580 170 C780 90, 940 250, 1140 170 C1340 90, 1480 250, 1600 170' fill='none' stroke='%231f7a4b' stroke-opacity='.45' stroke-width='20'/>\
+    <path d='M0 170 C240 90, 380 250, 580 170 C780 90, 940 250, 1140 170 C1340 90, 1480 250, 1600 170' fill='none' stroke='%230a3b25' stroke-opacity='.55' stroke-width='34'/>\
+  </g>\
+  <!-- гирлянда -->\
+  <path d='M80 165 C300 120, 420 220, 620 165 C820 110, 980 240, 1240 165 C1400 120, 1500 210, 1560 175' fill='none' stroke='%23ffd166' stroke-opacity='.25' stroke-width='6' filter='url(%23glow)'/>\
+  <!-- огоньки -->\
+  <g filter='url(%23glow)'>\
+    <circle cx='150' cy='168' r='6' fill='%23ffd166'/>\
+    <circle cx='260' cy='152' r='6' fill='%23ff6b6b'/>\
+    <circle cx='395' cy='178' r='6' fill='%234cc9f0'/>\
+    <circle cx='520' cy='160' r='6' fill='%23f72585'/>\
+    <circle cx='700' cy='150' r='6' fill='%23ffd166'/>\
+    <circle cx='860' cy='182' r='6' fill='%234cc9f0'/>\
+    <circle cx='1030' cy='160' r='6' fill='%23ff6b6b'/>\
+    <circle cx='1210' cy='178' r='6' fill='%23ffd166'/>\
+    <circle cx='1400' cy='158' r='6' fill='%23f72585'/>\
+    <circle cx='1530' cy='175' r='6' fill='%234cc9f0'/>\
+  </g>\
+  <!-- шарики -->\
+  <g opacity='.95'>\
+    <circle cx='310' cy='210' r='18' fill='%23ff4d6d'/>\
+    <circle cx='310' cy='210' r='18' fill='url(%23g1)'/>\
+    <rect x='305' y='186' width='10' height='8' rx='2' fill='%23c0c0c0'/>\
+    <circle cx='910' cy='220' r='18' fill='%234cc9f0'/>\
+    <circle cx='910' cy='220' r='18' fill='url(%23g1)'/>\
+    <rect x='905' y='196' width='10' height='8' rx='2' fill='%23c0c0c0'/>\
+    <circle cx='1330' cy='212' r='18' fill='%23ffd166'/>\
+    <circle cx='1330' cy='212' r='18' fill='url(%23g1)'/>\
+    <rect x='1325' y='188' width='10' height='8' rx='2' fill='%23c0c0c0'/>\
+  </g>\
+  <!-- нижняя ветка -->\
+  <g opacity='.9'>\
+    <path d='M0 900 L0 770 C260 820, 360 660, 560 760 C760 860, 940 650, 1140 760 C1340 870, 1460 700, 1600 770 L1600 900 Z' fill='%230b1f1a'/>\
+    <path d='M0 770 C250 820, 380 680, 560 760 C760 850, 940 670, 1140 760 C1320 840, 1480 710, 1600 770' fill='none' stroke='%231f7a4b' stroke-opacity='.45' stroke-width='22'/>\
+    <path d='M0 770 C250 820, 380 680, 560 760 C760 850, 940 670, 1140 760 C1320 840, 1480 710, 1600 770' fill='none' stroke='%230a3b25' stroke-opacity='.55' stroke-width='36'/>\
+  </g>\
+  <!-- снежинки (аккуратно, чтобы не шумело) -->\
+  <g opacity='.35'>\
+    <circle cx='120' cy='360' r='2' fill='%23ffffff'/>\
+    <circle cx='520' cy='420' r='2' fill='%23ffffff'/>\
+    <circle cx='860' cy='350' r='2' fill='%23ffffff'/>\
+    <circle cx='1220' cy='430' r='2' fill='%23ffffff'/>\
+    <circle cx='1480' cy='380' r='2' fill='%23ffffff'/>\
+  </g>\
+</svg>") center / cover no-repeat;
+      mix-blend-mode: screen;
+    }
+
+    /* легкий "снег" поверх */
+    body::after{
+      content:"";
+      position:fixed;
+      inset:-50px;
+      pointer-events:none;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,.10) 0 2px, transparent 3px) 0 0/220px 220px,
+        radial-gradient(circle at 70% 40%, rgba(255,255,255,.08) 0 1.5px, transparent 3px) 0 0/260px 260px,
+        radial-gradient(circle at 40% 80%, rgba(255,255,255,.06) 0 1.5px, transparent 3px) 0 0/300px 300px;
+      opacity:.55;
+      animation: drift 18s linear infinite;
+    }
+    @keyframes drift{
+      from{ transform: translateY(-10px); }
+      to{ transform: translateY(30px); }
+    }
+
+    header{
+      max-width:1200px;
+      margin: 28px auto 16px;
+      padding: 0 18px;
+      display:flex;
+      gap:16px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      position:relative;
+      z-index:1;
+    }
+    .title{ display:flex; flex-direction:column; gap:6px; }
+    h1{
+      margin:0;
+      font-size: clamp(22px, 3.4vw, 34px);
+      letter-spacing:.2px;
+      line-height:1.15;
+      text-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .subtitle{ color:var(--muted); font-size:14px; max-width: 78ch; }
+
+    .toolbar{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    }
+    .pill{
+      background: var(--card);
+      border:1px solid var(--line);
+      padding: 10px 12px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      display:flex; gap:10px; align-items:center;
+      backdrop-filter: blur(10px);
+    }
+    .pill label{ font-size:12px; color:var(--muted); white-space:nowrap; }
+    .pill input, .pill select{
+      background: transparent; border:none; outline:none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      min-width: 92px;
+    }
+
+    .btn{
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.05));
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor:pointer;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      font-weight: 800;
+      font-size: 13px;
+      transition: transform .06s ease, border-color .2s ease, filter .2s ease;
+      user-select:none;
+      position:relative;
+      z-index:1;
+    }
+    .btn:hover{ border-color: rgba(139,92,246,.65); filter: brightness(1.04); }
+    .btn:active{ transform: translateY(1px); }
+    .btn.primary{
+      border-color: rgba(139,92,246,.65);
+      background: linear-gradient(180deg, rgba(139,92,246,.65), rgba(139,92,246,.22));
+    }
+    .btn.danger{
+      border-color: rgba(239,68,68,.55);
+      background: linear-gradient(180deg, rgba(239,68,68,.35), rgba(239,68,68,.12));
+    }
+    .btn.success{
+      border-color: rgba(34,197,94,.55);
+      background: linear-gradient(180deg, rgba(34,197,94,.30), rgba(34,197,94,.12));
+    }
+    .btn.locked{
+      border-color: rgba(245,158,11,.60);
+      background: linear-gradient(180deg, rgba(245,158,11,.32), rgba(245,158,11,.12));
+    }
+
+    main{
+      max-width:1200px;
+      margin: 0 auto 44px;
+      padding: 0 18px;
+      position:relative;
+      z-index:1;
+    }
+    .grid{ display:grid; grid-template-columns: 1fr; gap: 14px; }
+    .card{
+      background: var(--card);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      backdrop-filter: blur(10px);
+    }
+    .cardhead{
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cardhead .left{ display:flex; flex-direction:column; gap:3px; }
+    .cardhead .left .small{ color:var(--muted); font-size:12px; }
+    .cardhead .right{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+
+    .hintline{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      color: rgba(238,242,255,.62);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .badge strong{ font-family: var(--sans); font-weight: 900; }
+
+    .tablewrap{ overflow:auto; -webkit-overflow-scrolling: touch; }
+    table{
+      width:100%;
+      border-collapse: separate;
+      border-spacing:0;
+      min-width: 1040px;
+      font-variant-numeric: tabular-nums;
+    }
+    thead th{
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: rgba(12,16,35,.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 12px 10px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    thead th:first-child{ text-align:left; padding-left: 14px; }
+    tbody td{
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      padding: 10px 10px;
+      text-align:center;
+      vertical-align: middle;
+    }
+    tbody tr:hover td{ background: rgba(255,255,255,.03); }
+    tbody td:first-child{ text-align:left; padding-left: 14px; }
+
+    .namecell{ display:flex; align-items:center; justify-content: space-between; gap: 10px; }
+    .name{ font-weight: 900; letter-spacing:.2px; }
+    .rank{
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      padding: 6px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .step{
+      width: 118px;
+      max-width: 118px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 12px;
+      padding: 9px 10px;
+      outline: none;
+      color: var(--text);
+      font-weight: 900;
+      text-align: right;
+      transition: border-color .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+    .step:focus{
+      border-color: rgba(139,92,246,.75);
+      box-shadow: 0 0 0 3px rgba(139,92,246,.25);
+    }
+    .step.locked{
+      opacity: .55;
+      filter: grayscale(.25);
+      cursor: not-allowed;
+    }
+    .step.today{
+      border-color: rgba(245,158,11,.65);
+      box-shadow: 0 0 0 3px rgba(245,158,11,.20);
+    }
+
+    .total{
+      font-weight: 900;
+      text-align: right;
+      padding-right: 14px;
+      white-space: nowrap;
+    }
+    .total small{
+      display:block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 2px;
+      text-align:right;
+    }
+
+    .winner{
+      background: linear-gradient(90deg, rgba(34,197,94,.18), rgba(139,92,246,.12));
+    }
+    .winner .name::after{ content:" 👑"; }
+
+    .missing{
+      background: linear-gradient(90deg, rgba(239,68,68,.14), rgba(245,158,11,.10));
+    }
+    .missing .name::after{ content:" ❄️"; }
+    .missingTag{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(239,68,68,.35);
+      background: rgba(239,68,68,.10);
+      font-size: 12px;
+      color: rgba(255,230,230,.92);
+      font-family: var(--mono);
+      white-space: nowrap;
+    }
+
+    .note{
+      padding: 12px 16px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--line);
+    }
+    .footerline{
+      padding: 10px 16px 14px;
+      color: rgba(238,242,255,.60);
+      font-size: 12px;
+      display:flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .kbd{
+      font-family: var(--mono);
+      padding: 2px 6px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 8px;
+      background: rgba(255,255,255,.06);
+      color: rgba(238,242,255,.75);
+    }
+
+    .io{
+      width: 100%;
+      min-height: 140px;
+      background: rgba(0,0,0,.25);
+      border: 1px dashed rgba(255,255,255,.2);
+      border-radius: 14px;
+      padding: 12px 12px;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+      outline:none;
+    }
+    .io:focus{
+      border-color: rgba(139,92,246,.65);
+      box-shadow: 0 0 0 3px rgba(139,92,246,.22);
+    }
+    .hidden{ display:none; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="title">
+      <h1>Новогодний марафон шагов 🎄✨</h1>
+      <div class="subtitle">
+        9 дней бодрой ходьбы, честных скринов и железобетонной арифметики без калькулятора.
+        Две фишки: <b>«Зафиксировать день»</b> (ввод только в одну колонку) и <b>«Кто не сдал сегодня»</b> (подсветка).
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="pill">
+        <label for="days">Дней:</label>
+        <select id="days" title="Сколько дней в марафоне">
+          <option value="9" selected>9</option>
+          <option value="7">7</option>
+          <option value="10">10</option>
+          <option value="14">14</option>
+        </select>
+      </div>
+
+      <div class="pill">
+        <label for="dayNames">Подписи:</label>
+        <select id="dayNames" title="Как подписывать столбцы">
+          <option value="Day" selected>День 1…</option>
+          <option value="Date">Даты</option>
+        </select>
+      </div>
+
+      <button class="btn primary" id="addBtn">+ Участник</button>
+      <button class="btn" id="exportBtn">Экспорт</button>
+      <button class="btn" id="importBtn">Импорт</button>
+      <button class="btn danger" id="resetBtn">Сброс</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <section class="card">
+        <div class="cardhead">
+          <div class="left">
+            <div style="font-weight:900;">Таблица шагов</div>
+            <div class="small" id="statusLine">Данные сохранены локально в вашем браузере.</div>
+            <div class="hintline">
+              <span class="badge">Активный день: <strong id="activeDayLabel">—</strong></span>
+              <span class="badge">Подсветка «не сдал сегодня»: <strong id="missingCount">0</strong></span>
+              <span id="lockHint" class="badge" style="display:none;">Режим: <strong>фиксированный день</strong></span>
+            </div>
+          </div>
+
+          <div class="right">
+            <div class="pill" style="box-shadow:none;">
+              <label for="startDate">Старт:</label>
+              <input id="startDate" type="date" />
+            </div>
+
+            <div class="pill" style="box-shadow:none;">
+              <label for="activeDaySelect">День:</label>
+              <select id="activeDaySelect" title="Текущий день (для фиксации и подсветки)"></select>
+            </div>
+
+            <button class="btn locked" id="lockDayBtn" title="Если включить — ввод только в активный день">
+              🔒 Зафиксировать день
+            </button>
+
+            <button class="btn success" id="toggleMissingBtn" title="Подсветить тех, кто не прислал шаги за активный день">
+              ❗ Кто не сдал сегодня
+            </button>
+
+            <button class="btn" id="sortToggleBtn" title="Переключить сортировку">
+              Сорт: <span id="sortModeLabel">по сумме</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="tablewrap">
+          <table id="table">
+            <thead id="thead"></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="note">
+          <span class="kbd">Tab</span> — следующая ячейка ·
+          <span class="kbd">Двойной клик</span> по имени — переименовать ·
+          <span class="kbd">ПКМ</span> по строке — удалить.<br/>
+          Совет по «традициям»: включаете <b>фиксированный день</b> — и все цифры вбиваются строго в «сегодня», без случайных промахов.
+        </div>
+
+        <div class="footerline">
+          <div>Победитель — кто больше всех за выбранное число дней.</div>
+          <div id="winnerLine"></div>
+        </div>
+      </section>
+
+      <section class="card hidden" id="ioCard">
+        <div class="cardhead">
+          <div class="left">
+            <div style="font-weight:900;">Импорт / Экспорт</div>
+            <div class="small">Экспортируйте JSON или вставьте сюда для импорта.</div>
+          </div>
+          <div class="right">
+            <button class="btn" id="closeIoBtn">Закрыть</button>
+          </div>
+        </div>
+        <div style="padding: 14px 16px;">
+          <textarea class="io" id="ioBox" placeholder="Здесь будет JSON..."></textarea>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+            <button class="btn primary" id="applyImportBtn">Применить импорт</button>
+            <button class="btn" id="copyBtn">Скопировать</button>
+            <button class="btn" id="downloadBtn">Скачать файл .json</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "walk_marathon_newyear_v1";
+
+    const DEFAULT = () => ({
+      days: 9,
+      dayNamesMode: "Day",     // "Day" or "Date"
+      startDate: "",           // YYYY-MM-DD
+      sortMode: "total",       // "total" or "name"
+      participants: [],
+      activeDayIndex: 0,       // 0..days-1
+      lockDay: false,          // option 1
+      highlightMissing: false  // option 2
+    });
+
+    let state = load() ?? DEFAULT();
+
+    const $ = (sel) => document.querySelector(sel);
+    const clamp = (n,min,max) => Math.max(min, Math.min(max, n));
+
+    function uid(){
+      return Math.random().toString(16).slice(2) + Date.now().toString(16);
+    }
+
+    function normalizeNumber(value){
+      const s = String(value ?? "").replace(/\s+/g,"").replace(/,/g,"").trim();
+      if (!s) return 0;
+      const n = Number(s);
+      return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+    }
+
+    function fmt(n){ return (n ?? 0).toLocaleString("ru-RU"); }
+
+    function save(){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      $("#statusLine").textContent = "Сохранено: " + new Date().toLocaleString("ru-RU");
+    }
+
+    function load(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      }catch{ return null; }
+    }
+
+    function ensureStepsLength(){
+      const d = Number(state.days) || 9;
+      for (const p of state.participants){
+        if (!Array.isArray(p.steps)) p.steps = [];
+        if (p.steps.length < d) p.steps = p.steps.concat(new Array(d - p.steps.length).fill(0));
+        if (p.steps.length > d) p.steps = p.steps.slice(0, d);
+      }
+      state.activeDayIndex = clamp(Number(state.activeDayIndex)||0, 0, d-1);
+    }
+
+    function totalSteps(p){
+      return (p.steps || []).reduce((a,b)=>a + normalizeNumber(b), 0);
+    }
+
+    function sortParticipants(list){
+      const mode = state.sortMode;
+      const arr = [...list];
+      if (mode === "name"){
+        arr.sort((a,b) => (a.name||"").localeCompare(b.name||"", "ru"));
+      } else {
+        arr.sort((a,b) => totalSteps(b) - totalSteps(a) || (a.name||"").localeCompare(b.name||"", "ru"));
+      }
+      return arr;
+    }
+
+    function getWinner(sorted){
+      if (!sorted.length) return null;
+      const top = totalSteps(sorted[0]);
+      if (top <= 0) return null;
+      const winners = sorted.filter(p => totalSteps(p) === top);
+      return { top, winners };
+    }
+
+    function isEditing(){
+      const el = document.activeElement;
+      return el && el.classList && el.classList.contains("step");
+    }
+
+    function getDayLabels(){
+      const d = Number(state.days) || 9;
+      const labels = [];
+      if (state.dayNamesMode === "Date" && state.startDate){
+        const start = new Date(state.startDate + "T00:00:00");
+        for (let i=0;i<d;i++){
+          const dt = new Date(start);
+          dt.setDate(start.getDate() + i);
+          labels.push(dt.toLocaleDateString("ru-RU", { day:"2-digit", month:"2-digit" }));
+        }
+      } else {
+        for (let i=0;i<d;i++) labels.push("День " + (i+1));
+      }
+      return labels;
+    }
+
+    function autoDetectActiveDay(){
+      // If dates are used and startDate is set, we can guess "today"
+      if (!state.startDate) return;
+      const start = new Date(state.startDate + "T00:00:00");
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diff = Math.floor((today - start) / (24*3600*1000));
+      if (Number.isFinite(diff)){
+        const idx = clamp(diff, 0, (Number(state.days)||9)-1);
+        state.activeDayIndex = idx;
+      }
+    }
+
+    // ===== Render =====
+    function renderControls(){
+      $("#days").value = String(state.days);
+      $("#dayNames").value = state.dayNamesMode;
+      $("#startDate").value = state.startDate || "";
+      $("#sortModeLabel").textContent = state.sortMode === "name" ? "по имени" : "по сумме";
+
+      const lockBtn = $("#lockDayBtn");
+      lockBtn.classList.toggle("locked", state.lockDay);
+      lockBtn.textContent = state.lockDay ? "🔓 Снять фиксацию дня" : "🔒 Зафиксировать день";
+
+      const missBtn = $("#toggleMissingBtn");
+      missBtn.classList.toggle("success", !state.highlightMissing);
+      missBtn.classList.toggle("locked", state.highlightMissing);
+      missBtn.textContent = state.highlightMissing ? "✅ Подсветка включена" : "❗ Кто не сдал сегодня";
+
+      $("#lockHint").style.display = state.lockDay ? "inline-flex" : "none";
+    }
+
+    function renderActiveDaySelect(){
+      const sel = $("#activeDaySelect");
+      sel.innerHTML = "";
+      const labels = getDayLabels();
+      labels.forEach((lab, i) => {
+        const opt = document.createElement("option");
+        opt.value = String(i);
+        opt.textContent = lab;
+        sel.appendChild(opt);
+      });
+      sel.value = String(state.activeDayIndex);
+
+      $("#activeDayLabel").textContent = labels[state.activeDayIndex] ?? ("День " + (state.activeDayIndex+1));
+    }
+
+    function renderTable(){
+      ensureStepsLength();
+
+      const labels = getDayLabels();
+      const thead = $("#thead");
+      thead.innerHTML = "";
+      const tr = document.createElement("tr");
+
+      const thName = document.createElement("th");
+      thName.textContent = "Участник";
+      tr.appendChild(thName);
+
+      labels.forEach((lab, idx) => {
+        const th = document.createElement("th");
+        th.textContent = lab;
+        if (idx === state.activeDayIndex) th.style.color = "rgba(245,158,11,.95)";
+        tr.appendChild(th);
+      });
+
+      const thTotal = document.createElement("th");
+      thTotal.textContent = "Сумма";
+      tr.appendChild(thTotal);
+      thead.appendChild(tr);
+
+      const tbody = $("#tbody");
+      tbody.innerHTML = "";
+
+      const sorted = sortParticipants(state.participants);
+      for (const p of sorted){
+        const row = document.createElement("tr");
+        row.dataset.id = p.id;
+
+        // name
+        const tdName = document.createElement("td");
+        const wrap = document.createElement("div");
+        wrap.className = "namecell";
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "name";
+        nameSpan.textContent = p.name || "Без имени";
+
+        const rank = document.createElement("span");
+        rank.className = "rank";
+        rank.textContent = "…";
+
+        wrap.appendChild(nameSpan);
+        wrap.appendChild(rank);
+
+        // missing tag (optional)
+        const missTag = document.createElement("span");
+        missTag.className = "missingTag";
+        missTag.textContent = "нет отчёта";
+        missTag.style.display = "none";
+        wrap.appendChild(missTag);
+
+        tdName.appendChild(wrap);
+        tdName.title = "Двойной клик — переименовать";
+        tdName.ondblclick = () => {
+          const newName = prompt("Имя участника:", p.name || "");
+          if (newName === null) return;
+          p.name = (newName || "").trim() || "Без имени";
+          save();
+          render(); // safe
+        };
+        row.appendChild(tdName);
+
+        // steps
+        for (let d=0; d<state.days; d++){
+          const td = document.createElement("td");
+          const input = document.createElement("input");
+          input.className = "step";
+          input.inputMode = "numeric";
+          input.placeholder = "0";
+          input.value = p.steps[d] ? String(p.steps[d]) : "";
+          input.dataset.day = String(d);
+
+          input.addEventListener("input", (e) => {
+            const n = normalizeNumber(e.target.value);
+            p.steps[d] = n;
+            save();
+            paint({ reorder: false });
+          });
+
+          input.addEventListener("blur", (e) => {
+            const n = normalizeNumber(e.target.value);
+            p.steps[d] = n;
+            e.target.value = n ? String(n) : "";
+            save();
+            paint({ reorder: true });
+          });
+
+          td.appendChild(input);
+          row.appendChild(td);
+        }
+
+        // total
+        const tdTotal = document.createElement("td");
+        tdTotal.className = "total";
+        tdTotal.innerHTML = `${fmt(totalSteps(p))} <small>шагов</small>`;
+        row.appendChild(tdTotal);
+
+        // delete by right click
+        row.addEventListener("contextmenu", (e) => {
+          e.preventDefault();
+          const ok = confirm(`Удалить участника "${p.name}"?`);
+          if (!ok) return;
+          state.participants = state.participants.filter(x => x.id !== p.id);
+          save();
+          render();
+        });
+
+        tbody.appendChild(row);
+      }
+
+      paint({ reorder:false });
+    }
+
+    function paint({ reorder }){
+      ensureStepsLength();
+
+      const tbody = $("#tbody");
+      const rows = [...tbody.querySelectorAll("tr")];
+
+      const sorted = sortParticipants(state.participants);
+      const winnerInfo = getWinner(sorted);
+
+      // rank map
+      const rankMap = new Map();
+      sorted.forEach((p,i) => rankMap.set(p.id, i+1));
+
+      // reorder rows without rebuilding inputs
+      if (reorder && !isEditing() && state.sortMode === "total"){
+        const rowById = new Map(rows.map(r => [r.dataset.id, r]));
+        for (const p of sorted){
+          const r = rowById.get(p.id);
+          if (r) tbody.appendChild(r);
+        }
+      }
+
+      // compute missing
+      let missingCount = 0;
+
+      // refresh rows
+      const currentRows = [...tbody.querySelectorAll("tr")];
+      for (const r of currentRows){
+        const id = r.dataset.id;
+        const p = state.participants.find(x => x.id === id);
+        if (!p) continue;
+
+        // total
+        const totalCell = r.querySelector("td.total");
+        if (totalCell) totalCell.innerHTML = `${fmt(totalSteps(p))} <small>шагов</small>`;
+
+        // rank
+        const rankEl = r.querySelector(".rank");
+        if (rankEl){
+          const rk = rankMap.get(id) ?? "—";
+          rankEl.textContent = `#${rk} · ${fmt(totalSteps(p))}`;
+        }
+
+        // winner highlight
+        const isWinner = winnerInfo && winnerInfo.winners.some(w => w.id === id);
+        r.classList.toggle("winner", Boolean(isWinner));
+
+        // lock day + active day styling
+        const inputs = [...r.querySelectorAll("input.step")];
+        for (const inp of inputs){
+          const d = Number(inp.dataset.day);
+          const isToday = d === state.activeDayIndex;
+          inp.classList.toggle("today", isToday);
+
+          if (state.lockDay){
+            const locked = !isToday;
+            inp.disabled = locked;
+            inp.classList.toggle("locked", locked);
+          } else {
+            inp.disabled = false;
+            inp.classList.remove("locked");
+          }
+        }
+
+        // missing highlight
+        const missingToday = normalizeNumber(p.steps[state.activeDayIndex]) === 0;
+        const showMissing = state.highlightMissing && missingToday;
+        r.classList.toggle("missing", showMissing);
+
+        const tag = r.querySelector(".missingTag");
+        if (tag) tag.style.display = showMissing ? "inline-flex" : "none";
+
+        if (state.highlightMissing && missingToday) missingCount++;
+      }
+
+      $("#missingCount").textContent = String(missingCount);
+
+      // winner line
+      const winnerLine = $("#winnerLine");
+      if (!winnerInfo){
+        winnerLine.textContent = "Пока лидер не определён (или шагов ещё нет).";
+      } else {
+        const names = winnerInfo.winners.map(w => w.name || "Без имени").join(", ");
+        winnerLine.textContent = `Лидер: ${names} — ${fmt(winnerInfo.top)} шагов.`;
+      }
+
+      // active day label
+      const labels = getDayLabels();
+      $("#activeDayLabel").textContent = labels[state.activeDayIndex] ?? ("День " + (state.activeDayIndex+1));
+    }
+
+    function render(){
+      ensureStepsLength();
+      renderControls();
+      renderActiveDaySelect();
+      renderTable();
+      paint({ reorder:false });
+    }
+
+    // ===== Actions =====
+    function addParticipant(){
+      const name = (prompt("Имя участника:") || "").trim();
+      if (!name) return;
+      ensureStepsLength();
+      state.participants.push({ id: uid(), name, steps: new Array(state.days).fill(0) });
+      save();
+      render();
+    }
+
+    function resetAll(){
+      const ok = confirm("Сбросить всё? Участники и шаги будут удалены.");
+      if (!ok) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = DEFAULT();
+      save();
+      render();
+    }
+
+    function openIO(mode){
+      const card = $("#ioCard");
+      card.classList.remove("hidden");
+      const box = $("#ioBox");
+      if (mode === "export"){
+        box.value = JSON.stringify(state, null, 2);
+        box.focus(); box.select();
+      } else {
+        box.value = "";
+        box.placeholder = "Вставьте сюда JSON для импорта…";
+        box.focus();
+      }
+      card.dataset.mode = mode;
+    }
+
+    function closeIO(){ $("#ioCard").classList.add("hidden"); }
+
+    function applyImport(){
+      const txt = $("#ioBox").value.trim();
+      if (!txt){ alert("Поле пустое — нечего импортировать."); return; }
+      try{
+        const obj = JSON.parse(txt);
+        const next = DEFAULT();
+        next.days = clamp(Number(obj.days ?? 9) || 9, 1, 31);
+        next.dayNamesMode = (obj.dayNamesMode === "Date" ? "Date" : "Day");
+        next.startDate = typeof obj.startDate === "string" ? obj.startDate : "";
+        next.sortMode = (obj.sortMode === "name" ? "name" : "total");
+        next.participants = Array.isArray(obj.participants) ? obj.participants.map(p => ({
+          id: p.id || uid(),
+          name: (p.name || "Без имени").toString(),
+          steps: Array.isArray(p.steps) ? p.steps.map(normalizeNumber) : []
+        })) : [];
+        next.activeDayIndex = clamp(Number(obj.activeDayIndex)||0, 0, next.days-1);
+        next.lockDay = Boolean(obj.lockDay);
+        next.highlightMissing = Boolean(obj.highlightMissing);
+
+        state = next;
+        ensureStepsLength();
+        save();
+        render();
+        alert("Импорт применён ✅");
+        closeIO();
+      }catch(e){
+        alert("Ошибка импорта: невалидный JSON.\n\n" + e.message);
+      }
+    }
+
+    async function copyIO(){
+      try{ await navigator.clipboard.writeText($("#ioBox").value); alert("Скопировано ✅"); }
+      catch{ alert("Не получилось скопировать. Выделите и Ctrl+C."); }
+    }
+
+    function downloadJSON(){
+      const blob = new Blob([$("#ioBox").value], { type:"application/json;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "marathon-steps.json";
+      document.body.appendChild(a);
+      a.click();
+      URL.revokeObjectURL(a.href);
+      a.remove();
+    }
+
+    // ===== Wire up =====
+    $("#addBtn").addEventListener("click", addParticipant);
+    $("#resetBtn").addEventListener("click", resetAll);
+
+    $("#days").addEventListener("change", (e) => {
+      state.days = clamp(Number(e.target.value) || 9, 1, 31);
+      ensureStepsLength();
+      save();
+      render();
+    });
+
+    $("#dayNames").addEventListener("change", (e) => {
+      state.dayNamesMode = e.target.value === "Date" ? "Date" : "Day";
+      save();
+      render();
+    });
+
+    $("#startDate").addEventListener("change", (e) => {
+      state.startDate = e.target.value || "";
+      autoDetectActiveDay(); // helpful
+      save();
+      render();
+    });
+
+    $("#activeDaySelect").addEventListener("change", (e) => {
+      state.activeDayIndex = clamp(Number(e.target.value)||0, 0, (Number(state.days)||9)-1);
+      save();
+      paint({ reorder: false });
+      renderActiveDaySelect();
+    });
+
+    $("#lockDayBtn").addEventListener("click", () => {
+      state.lockDay = !state.lockDay;
+      save();
+      renderControls();
+      paint({ reorder:false });
+    });
+
+    $("#toggleMissingBtn").addEventListener("click", () => {
+      state.highlightMissing = !state.highlightMissing;
+      save();
+      renderControls();
+      paint({ reorder:false });
+    });
+
+    $("#sortToggleBtn").addEventListener("click", () => {
+      state.sortMode = state.sortMode === "total" ? "name" : "total";
+      save();
+      renderControls();
+      // safe reorder only if not typing
+      paint({ reorder: !isEditing() });
+    });
+
+    $("#exportBtn").addEventListener("click", () => openIO("export"));
+    $("#importBtn").addEventListener("click", () => openIO("import"));
+    $("#closeIoBtn").addEventListener("click", closeIO);
+    $("#applyImportBtn").addEventListener("click", applyImport);
+    $("#copyBtn").addEventListener("click", copyIO);
+    $("#downloadBtn").addEventListener("click", downloadJSON);
+
+    // First run
+    ensureStepsLength();
+    autoDetectActiveDay();
+    save();
+    render();
+  </script>
+</body>
+</html>
